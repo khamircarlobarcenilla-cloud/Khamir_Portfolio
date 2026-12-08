@@ -28,7 +28,7 @@ const skills = [
   'HTML', 'MySQL', 'Tailwind CSS', 'Node.js', 'PHP',
 ]
 
-const githubProfiles = 'https://github.com/search?q=Khamir+Carlo+C+Barcenilla&type=users'
+const githubProfiles = 'https://github.com/khamircarlobarcenilla-cloud'
 const currentYear = new Date().getFullYear()
 
 const projects = [
@@ -117,7 +117,7 @@ function App() {
             </a>
           ))}
         </nav>
-        <a className="header-contact" href="#contact" onClick={() => navigate('home')}>
+        <a className="header-contact" href="#contact">
           Let&apos;s talk <span aria-hidden="true">↗</span>
         </a>
       </header>
@@ -139,6 +139,8 @@ function App() {
               </div>
               <div className="hero-art" role="img" aria-label="A vivid nebula in a deep space scene">
                 <span className="alien-sticker hero-sticker" aria-hidden="true"><i /><i /><b /></span>
+                <DoodleSticker character="rick" className="sticker-hero-rick" />
+                <DoodleSticker character="morty" className="sticker-hero-morty" />
                 <div className="art-noise" />
                 <div className="portal portal-outer"><div className="portal portal-inner"><div className="portal-core" /></div></div>
                 <div className="orbit orbit-one" />
@@ -152,6 +154,7 @@ function App() {
             </section>
 
             <section className="about-section section-pad" id="about">
+              <DoodleSticker character="morty" className="sticker-about" />
               <div className="section-heading">
                 <p className="eyebrow">01 / THE HUMAN BEHIND THE SCREEN</p>
                 <h2>A little about <em>me.</em></h2>
@@ -167,6 +170,7 @@ function App() {
             </section>
 
             <section className="skills-section section-pad">
+              <DoodleSticker character="rick" className="sticker-skills" />
               <div className="section-heading section-heading-inline">
                 <div><p className="eyebrow">02 / THINGS I SPEAK</p><h2>My tech <em>stack.</em></h2></div>
                 <p className="section-aside">Tools I&apos;ve explored so far.<br />Always room for one more.</p>
@@ -178,6 +182,7 @@ function App() {
             </section>
 
             <section className="education-section section-pad">
+              <DoodleSticker character="morty" className="sticker-education" />
               <div className="section-heading section-heading-inline">
                 <div><p className="eyebrow">03 / THE LEARNING YEARS</p><h2>My <em>education.</em></h2></div>
                 <p className="section-aside">Every chapter brought<br />something new.</p>
@@ -185,7 +190,7 @@ function App() {
               <div className="education-list">
                 <article className="education-row"><span className="education-step">01</span><div><h3>Elementary</h3><p>Holy Cross of Davao College · Saint Francis Xavier Learning Center</p></div><span className="education-mark">✳</span></article>
                 <article className="education-row"><span className="education-step">02</span><div><h3>High school</h3><p>Holy Cross of Davao College</p></div><span className="education-mark">✳</span></article>
-                <article className="education-row"><span className="education-step">03</span><div><h3>Senior high school</h3><p>MMCM · STEM</p></div><span className="education-mark">✳</span></article>
+                <article className="education-row"><span className="education-step">03</span><div><h3>Senior high school</h3><p>Mapúa Malayan Colleges Mindanao · STEM</p></div><span className="education-mark">✳</span></article>
                 <article className="education-row"><span className="education-step">04</span><div><h3>College · Current</h3><p>Holy Cross of Davao College · BS Information Technology</p></div><span className="education-mark current-mark">NOW</span></article>
               </div>
             </section>
@@ -199,6 +204,7 @@ function App() {
             <div className="project-grid">
               {projects.map((project) => (
                 <article className="project-card" key={project.number}>
+                  <DoodleSticker character={project.number === '02' ? 'morty' : 'rick'} className="sticker-project" />
                   <div className="project-card-top"><span>{project.number} / PROJECT</span><span aria-hidden="true">✳</span></div>
                   <p className="eyebrow">{project.category}</p>
                   <h2>{project.name}</h2>
@@ -231,6 +237,7 @@ function App() {
           <section className="subpage-section tour-page">
             <PageIntro number="03" eyebrow="OUTSIDE THE CLASSROOM" title={<>A field trip to <em>Cebu.</em></>} description="An educational tour, a different view, and plenty to take in." />
             <div className="tour-feature">
+              <DoodleSticker character="morty" className="sticker-tour-feature" />
               <img src={cebu1} alt="Our group at the airport before flying to Cebu" />
               <div className="tour-image-shade" />
               <span className="tour-image-label">FIELD NOTES · PHILIPPINES</span>
@@ -258,6 +265,7 @@ function App() {
 function TourDay({ day, title, entries }: { day: string; title: string; entries: { image: string; location: string; title: string; caption: string }[] }) {
   return (
     <section className="tour-day" aria-label={day}>
+      <DoodleSticker character={day === 'DAY 02' ? 'morty' : 'rick'} className="sticker-tour-day" />
       <div className="tour-day-heading"><span className="eyebrow">{day}</span><h2>{title}</h2><span className="tour-day-count">{String(entries.length).padStart(2, '0')} STOPS</span></div>
       <div className="tour-photo-grid">
         {entries.map((entry, index) => (
@@ -272,7 +280,24 @@ function TourDay({ day, title, entries }: { day: string; title: string; entries:
 }
 
 function PageIntro({ number, eyebrow, title, description }: { number: string; eyebrow: string; title: React.ReactNode; description: string }) {
-  return <div className="page-intro"><span className="page-number">{number}</span><div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="page-description">{description}</p></div><span className="alien-sticker page-sticker" aria-hidden="true"><i /><i /><b /></span></div>
+  return <div className="page-intro"><span className="page-number">{number}</span><div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="page-description">{description}</p></div><DoodleSticker character={number === '02' ? 'morty' : 'rick'} className="page-sticker" /></div>
+}
+
+function DoodleSticker({ character, className }: { character: 'rick' | 'morty'; className: string }) {
+  const rick = character === 'rick'
+  return (
+    <svg className={`doodle-sticker ${className}`} viewBox="0 0 72 88" aria-hidden="true" focusable="false">
+      <path d="M12 80 15 64l9-7h24l9 7 3 16Z" fill={rick ? '#f7f8f1' : '#f0d84d'} stroke="#10120e" strokeWidth="2.5" strokeLinejoin="round" />
+      {rick ? <path d="m24 58 12 9 12-9-3-14H27Z" fill="#a8dce7" stroke="#10120e" strokeWidth="2" /> : null}
+      <path d={rick ? 'm23 34-8-6 8-4-4-8 10 3 6-14 7 13 12-4-3 11 9 6-10 5-3 17-19 2-10-12Z' : 'M21 35q-5-10 2-17l8 2 5-8 5 8 9-4 4 12-5 10-4-8-8-3-8 5-8-2Z'} fill={rick ? '#a8dce7' : '#875d48'} stroke="#f3f0e7" strokeWidth="7" strokeLinejoin="round" />
+      <path d={rick ? 'm23 34-8-6 8-4-4-8 10 3 6-14 7 13 12-4-3 11 9 6-10 5-3 17-19 2-10-12Z' : 'M21 35q-5-10 2-17l8 2 5-8 5 8 9-4 4 12-5 10-4-8-8-3-8 5-8-2Z'} fill={rick ? '#a8dce7' : '#875d48'} stroke="#10120e" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d={rick ? 'M25 34q9-7 19 0l-1 16q-8 8-16 0Z' : 'M23 34q0-15 13-16 14 1 14 16v15q-5 11-15 11-10 0-14-11Z'} fill="#efc3a3" stroke="#10120e" strokeWidth="2.2" />
+      <path d={rick ? 'M25 34q5-5 10 0m2 0q5-5 9 0' : 'M27 35q4-3 8 0m4 0q4-3 8 0'} fill="none" stroke="#10120e" strokeWidth="2.5" strokeLinecap="round" />
+      <ellipse cx="31" cy="40" rx="2.2" ry="3" fill={rick ? '#10120e' : '#fff'} stroke="#10120e" strokeWidth="1.2" /><ellipse cx="42" cy="40" rx="2.2" ry="3" fill={rick ? '#10120e' : '#fff'} stroke="#10120e" strokeWidth="1.2" />
+      <path d="m36 41-2 6 3 1m-5 4q4 3 8 0" fill="none" stroke="#10120e" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M12 72q-4 0-4-4t4-4" fill="none" stroke="#10120e" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
 }
 
 function ContactSection({ copied, onCopy }: { copied: boolean; onCopy: () => void }) {
@@ -305,7 +330,8 @@ function ContactSection({ copied, onCopy }: { copied: boolean; onCopy: () => voi
 
   return (
     <section className="contact-section section-pad" id="contact">
-      <div className="contact-heading"><p className="eyebrow">04 / OPEN CHANNEL</p><h2>Have a good<br /><em>idea?</em></h2><p>Send a signal. I&apos;d love to hear from you.</p></div>
+      <div className="contact-heading"><p className="eyebrow">04 / OPEN CHANNEL</p><h2>Have a good<br /><em>idea?</em></h2><p>Send a signal. I&apos;d love to hear from you.</p><a className="button button-dark" href="#contact">Email me <span aria-hidden="true">↗</span></a></div>
+      <DoodleSticker character="rick" className="sticker-contact" />
       <div className="contact-content">
       <form className="contact-form" onSubmit={sendMessage}>
         <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="form-honeypot" />
@@ -318,7 +344,7 @@ function ContactSection({ copied, onCopy }: { copied: boolean; onCopy: () => voi
       <div className="contact-links">
         <a className="contact-row" href="https://fb.com/khamcarl" target="_blank" rel="noreferrer"><span className="contact-label">FACEBOOK</span><strong>khamcarl</strong><span className="contact-arrow">↗</span></a>
         <button className="contact-row contact-copy" type="button" onClick={onCopy}><span className="contact-label">DISCORD</span><strong>undecidedpanda</strong><span className="contact-arrow">{copied ? 'COPIED' : 'COPY'}</span></button>
-        <a className="contact-row" href="#contact"><span className="contact-label">EMAIL</span><strong>Khamir.KCB@gmail.com</strong><span className="contact-arrow">FORM</span></a>
+        <a className="contact-row" href="#contact"><span className="contact-label">EMAIL</span><strong>Khamir.KCB@gmail.com</strong><span className="contact-arrow">↗</span></a>
         <a className="contact-row" href={githubProfiles} target="_blank" rel="noreferrer"><span className="contact-label">GITHUB</span><strong>Find my profile</strong><span className="contact-arrow">↗</span></a>
       </div>
       </div>

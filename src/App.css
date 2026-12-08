@@ -290,6 +290,21 @@
 .form-status { grid-column: 2; align-self: center; min-height: 18px; margin: 0; color: #3f4e2a; font-size: 11px; }
 .contact-content .contact-links { align-self: auto; }
 
+.doodle-sticker { position: absolute; z-index: 4; display: block; width: 48px; height: auto; pointer-events: none; overflow: visible; filter: drop-shadow(2px 4px 0 rgba(16, 18, 14, .2)); }
+.about-section, .skills-section, .education-section, .contact-section, .tour-day { position: relative; }
+.hero-art .doodle-sticker { z-index: 3; }
+.sticker-hero-rick { top: 7%; right: 11%; width: 63px; transform: rotate(9deg); }
+.sticker-hero-morty { right: 8%; bottom: 13%; width: 49px; transform: rotate(-10deg); }
+.sticker-about { top: 47%; right: 3%; width: 43px; transform: rotate(-8deg); }
+.sticker-skills { right: 2%; bottom: 17px; width: 42px; transform: rotate(10deg); }
+.sticker-education { right: 2%; bottom: 18px; width: 43px; transform: rotate(-8deg); }
+.project-card { position: relative; overflow: hidden; }
+.sticker-project { top: 10px; right: 11px; width: 39px; transform: rotate(8deg); }
+.sticker-tour-feature { top: 28%; right: 7%; width: 60px; transform: rotate(-8deg); }
+.sticker-tour-day { top: -12px; right: 0; width: 42px; transform: rotate(8deg); }
+.sticker-contact { top: 14%; left: 35%; width: 43px; transform: rotate(-9deg); }
+.page-sticker { width: 48px; transform: rotate(-8deg) scale(.9); }
+
 @media (max-width: 900px) {
   .about-grid { grid-template-columns: minmax(140px, 185px) 1fr 1fr; gap: 4%; }
   .tour-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -322,4 +337,15 @@
   .contact-form { grid-template-columns: 1fr; }
   .contact-form label:nth-child(3) { grid-column: auto; }
   .form-status { grid-column: auto; }
+  .doodle-sticker { width: 39px; }
+  .sticker-hero-rick { width: 51px; top: 8%; right: 8%; }
+  .sticker-hero-morty { width: 41px; right: 5%; bottom: 10%; }
+  .sticker-about { top: 10px; right: 6%; width: 36px; }
+  .sticker-skills { right: 2%; bottom: 12px; width: 34px; }
+  .sticker-education { right: 1%; bottom: 12px; width: 34px; }
+  .sticker-project { width: 34px; }
+  .sticker-tour-feature { width: 46px; right: 5%; }
+  .sticker-tour-day { width: 34px; top: -8px; right: 0; }
+  .sticker-contact { width: 36px; top: 3%; left: auto; right: 4%; }
+  .page-sticker { width: 39px; transform: rotate(-8deg) scale(.85); }
 }
